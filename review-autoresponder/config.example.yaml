@@ -1,0 +1,32 @@
+# Скопируйте в config.yaml и заполните.
+
+wildberries:
+  # Токен с категорией "Вопросы и отзывы"
+  token: "WB_FEEDBACKS_API_TOKEN"
+
+shop:
+  name: "Ваш магазин"
+  # Имя, которым подписываются ответы
+  signature: "С заботой, команда {shop_name}"
+
+llm:
+  # provider: yandexgpt | gigachat | template
+  # template = ответы по шаблонам без нейросети (бесплатно)
+  provider: "yandexgpt"
+  yandexgpt:
+    api_key: "YANDEX_CLOUD_API_KEY"
+    folder_id: "b1g..."
+  gigachat:
+    auth_key: "GIGACHAT_AUTH_KEY"
+
+rules:
+  # Отзывы с оценкой <= этой публикуются НЕ автоматически,
+  # а отправляются на согласование в Telegram
+  escalate_below_stars: 4
+  # Максимум авто-ответов за один запуск (защита от ошибок)
+  max_replies_per_run: 50
+
+telegram:
+  # Бот для уведомлений о негативе (опционально)
+  bot_token: ""
+  chat_id: ""
